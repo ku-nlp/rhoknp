@@ -2,24 +2,24 @@
 #    uv export --only-group docs --no-annotate --no-hashes -o docs/requirements.txt
 accessible-pygments==0.0.5
 alabaster==1.0.0
-babel==2.18.0
+babel==2.19.0
 beautifulsoup4==4.15.0
-certifi==2026.10.23
-charset-normalizer==3.5.2
+certifi==2026.11.20
+charset-normalizer==3.5.3
 colorama==0.4.6 ; sys_platform == 'win32'
-docutils==0.22.4
+docutils==0.23
 furo==2025.12.19
 idna==3.20
 imagesize==2.0.1
 jinja2==3.1.6
-markdown-it-py==4.2.0
+markdown-it-py==4.3.0
 markupsafe==3.0.4
-mdit-py-plugins==0.6.1
+mdit-py-plugins==0.7.0
 mdurl==0.1.2
-myst-parser==5.1.0
-packaging==26.3
+myst-parser==5.2.0
+packaging==26.4
 pygments==2.21.0
-pyyaml==6.0.3
+pyyaml==6.0.4
 requests==2.34.2
 roman-numerals==4.1.0
 snowballstemmer==3.1.1
