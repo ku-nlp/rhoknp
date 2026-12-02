@@ -65,17 +65,15 @@ class Sentence(Unit):
 
         # Find named entities in the sentence.
         self.named_entities = []
-        if not self.is_knp_required():
-            for base_phrase in self.base_phrases:
-                if "NE" not in base_phrase.features:
-                    continue
-                assert isinstance(base_phrase.features["NE"], str)
-                ne_value = base_phrase.features["NE"].replace(">", r"\>")
-                fstring = f"<NE:{ne_value}>"
-                candidate_morphemes = self.morphemes[: base_phrase.morphemes[-1].index + 1]
-                named_entity = NamedEntity.from_fstring(fstring, candidate_morphemes)
-                if named_entity is not None:
-                    self.named_entities.append(named_entity)
+        if self.is_knp_required():
+            return
+        for base_phrase in self.base_phrases:
+            if "NE" not in base_phrase.features:
+                continue
+            candidate_morphemes = self.morphemes[: base_phrase.morphemes[-1].index + 1]
+            named_entity = NamedEntity.from_features(base_phrase.features, candidate_morphemes)
+            if named_entity is not None:
+                self.named_entities.append(named_entity)
 
     @override
     def __hash__(self) -> int:
