@@ -24,7 +24,7 @@ requests==2.34.2
 roman-numerals==4.1.0
 snowballstemmer==3.1.1
 soupsieve==2.10 ; python_full_version < '3.11.5'
-soupsieve==3.0.4 ; python_full_version >= '3.11.5'
+soupsieve==4.0 ; python_full_version >= '3.11.5'
 sphinx==9.0.4 ; python_full_version < '3.12'
 sphinx==9.1.1 ; python_full_version == '3.12.*'
 sphinx==9.2.0 ; python_full_version >= '3.13'
