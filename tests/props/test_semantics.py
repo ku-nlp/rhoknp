@@ -3,6 +3,7 @@ from typing import Any
 import pytest
 
 from rhoknp.props import SemanticsDict
+from rhoknp.units import Morpheme
 
 CASES = [
     {
@@ -34,6 +35,19 @@ def test_to_fstring(case: dict[str, Any]) -> None:
 
 def test_false() -> None:
     assert SemanticsDict._item_to_sstring("sem", False) == ""
+
+
+def test_to_sstring_skips_false_values() -> None:
+    assert SemanticsDict({"sem": False}).to_sstring() == ""
+    assert SemanticsDict({"sem": False}, is_nil=True).to_sstring() == "NIL"
+    assert SemanticsDict({"a": "1", "b": False, "c": "2"}).to_sstring() == '"a:1 c:2"'
+
+
+def test_morpheme_serialization_omits_empty_semantics() -> None:
+    morpheme = Morpheme.from_jumanpp("今日 きょう 今日 名詞 6 時相名詞 10 * 0 * 0 NIL")
+    morpheme.semantics = SemanticsDict({"sem": False})
+    assert morpheme.to_jumanpp() == "今日 きょう 今日 名詞 6 時相名詞 10 * 0 * 0\n"
+    assert morpheme.to_knp() == "今日 きょう 今日 名詞 6 時相名詞 10 * 0 * 0\n"
 
 
 def test_empty_dict() -> None:

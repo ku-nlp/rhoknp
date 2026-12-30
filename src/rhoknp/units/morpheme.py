@@ -366,8 +366,8 @@ class Morpheme(Unit):
                 attr = self._ESCAPE_MAP_CONTROL_CHAR.get(attr, attr)
             attrs.append(str(attr))
         ret = " ".join(attrs)
-        if self.semantics or self.semantics.is_nil():
-            ret += f" {self.semantics.to_sstring()}"
+        if sstring := self.semantics.to_sstring():
+            ret += f" {sstring}"
         return ret
 
     @staticmethod
