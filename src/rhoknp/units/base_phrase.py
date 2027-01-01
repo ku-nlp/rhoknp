@@ -276,12 +276,12 @@ class BasePhrase(Unit):
         if self.parent_index is not None:
             assert self.dep_type is not None
             ret += f" {self.parent_index}{self.dep_type.value}"
-        if self.rel_tags or self.memo_tag or self.features:
-            ret += " "
-            ret += self.rel_tags.to_fstring()
-            if self.memo_tag:
-                ret += self.memo_tag.to_fstring()
-            ret += self.features.to_fstring()
+        fstring = self.rel_tags.to_fstring()
+        if self.memo_tag:
+            fstring += self.memo_tag.to_fstring()
+        fstring += self.features.to_fstring()
+        if fstring:
+            ret += f" {fstring}"
         ret += "\n"
         ret += "".join(morpheme.to_knp() for morpheme in self.morphemes)
         return ret

@@ -3,6 +3,7 @@ import textwrap
 import pytest
 
 from rhoknp import Document, Morpheme, Sentence
+from rhoknp.props import FeatureDict, SemanticsDict
 
 CASES = [
     {
@@ -474,3 +475,26 @@ def test_eq_knp(case: dict[str, str]) -> None:
     if len(sent1.morphemes) > 1:
         assert sent1.morphemes[0] != sent1.morphemes[1]
         assert hash(sent1.morphemes[0]) != hash(sent1.morphemes[1])
+
+
+def test_serialization_omits_empty_semantics() -> None:
+    morpheme = Morpheme.from_jumanpp("今日 きょう 今日 名詞 6 時相名詞 10 * 0 * 0 NIL")
+    morpheme.semantics = SemanticsDict({"sem": False})
+    assert morpheme.to_jumanpp() == "今日 きょう 今日 名詞 6 時相名詞 10 * 0 * 0\n"
+    assert morpheme.to_knp() == "今日 きょう 今日 名詞 6 時相名詞 10 * 0 * 0\n"
+
+    morpheme.semantics = SemanticsDict({"sem": False}, is_nil=True)
+    assert morpheme.to_jumanpp() == "今日 きょう 今日 名詞 6 時相名詞 10 * 0 * 0 NIL\n"
+    assert morpheme.to_knp() == "今日 きょう 今日 名詞 6 時相名詞 10 * 0 * 0 NIL\n"
+
+    morpheme.semantics = SemanticsDict({"sem": False})
+    morpheme.features = FeatureDict({"体言": True})
+    assert morpheme.to_jumanpp() == "今日 きょう 今日 名詞 6 時相名詞 10 * 0 * 0 <体言>\n"
+    assert morpheme.to_knp() == "今日 きょう 今日 名詞 6 時相名詞 10 * 0 * 0 <体言>\n"
+
+
+def test_serialization_omits_empty_features() -> None:
+    morpheme = Morpheme.from_jumanpp("今日 きょう 今日 名詞 6 時相名詞 10 * 0 * 0 NIL <体言>")
+    morpheme.features = FeatureDict({"体言": False})
+    assert morpheme.to_jumanpp() == "今日 きょう 今日 名詞 6 時相名詞 10 * 0 * 0 NIL\n"
+    assert morpheme.to_knp() == "今日 きょう 今日 名詞 6 時相名詞 10 * 0 * 0 NIL\n"
