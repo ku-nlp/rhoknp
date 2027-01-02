@@ -206,8 +206,8 @@ class Phrase(Unit):
         if self.parent_index is not None:
             assert self.dep_type is not None
             ret += f" {self.parent_index}{self.dep_type.value}"
-        if self.features:
-            ret += f" {self.features.to_fstring()}"
+        if fstring := self.features.to_fstring():
+            ret += f" {fstring}"
         ret += "\n"
         ret += "".join(base_phrase.to_knp() for base_phrase in self.base_phrases)
         return ret

@@ -329,8 +329,8 @@ class Morpheme(Unit):
     def to_jumanpp(self) -> str:
         """Juman++ フォーマットに変換．"""
         ret = self._to_jumanpp_line()
-        if self.features:
-            ret += f" {self.features.to_fstring()}"
+        if fstring := self.features.to_fstring():
+            ret += f" {fstring}"
         ret += "\n"
         for homograph in self.homographs:
             ret += f"@ {homograph.to_jumanpp()}"
@@ -352,8 +352,8 @@ class Morpheme(Unit):
                 homograph.semantics.to_sstring(),
             )
             features[alt_feature_key] = True
-        if features:
-            ret += f" {features.to_fstring()}"
+        if fstring := features.to_fstring():
+            ret += f" {fstring}"
         ret += "\n"
         return ret
 
@@ -366,8 +366,8 @@ class Morpheme(Unit):
                 attr = self._ESCAPE_MAP_CONTROL_CHAR.get(attr, attr)
             attrs.append(str(attr))
         ret = " ".join(attrs)
-        if self.semantics or self.semantics.is_nil():
-            ret += f" {self.semantics.to_sstring()}"
+        if sstring := self.semantics.to_sstring():
+            ret += f" {sstring}"
         return ret
 
     @staticmethod

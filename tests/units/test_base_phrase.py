@@ -4,6 +4,7 @@ from collections.abc import Callable
 import pytest
 
 from rhoknp import BasePhrase, Document, Sentence
+from rhoknp.props import FeatureDict
 
 CASES = [
     {
@@ -404,3 +405,9 @@ def test_eq_knp(case: dict[str, str]) -> None:
     if len(sent1.base_phrases) > 1:
         assert sent1.base_phrases[0] != sent1.base_phrases[1]
         assert hash(sent1.base_phrases[0]) != hash(sent1.base_phrases[1])
+
+
+def test_serialization_omits_empty_features() -> None:
+    base_phrase = BasePhrase.from_knp("+ -1D <体言>\n今日 きょう 今日 名詞 6 時相名詞 10 * 0 * 0 NIL\n")
+    base_phrase.features = FeatureDict({"体言": False})
+    assert base_phrase.to_knp() == "+ -1D\n今日 きょう 今日 名詞 6 時相名詞 10 * 0 * 0 NIL\n"
