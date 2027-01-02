@@ -4,7 +4,7 @@ import pytest
 
 from rhoknp import KNP, KWJA, Document, Jumanpp, Sentence
 
-MOCK_PYTHON = sys._base_executable  # ty: ignore[unresolved-attribute]
+MOCK_PYTHON = sys._base_executable  # ty: ignore[missing-attribute]
 
 is_kwja_available = KWJA(options=["--model-size", "tiny", "--tasks", "typo"]).is_available()
 

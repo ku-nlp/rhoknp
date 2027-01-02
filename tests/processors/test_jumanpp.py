@@ -5,7 +5,7 @@ import pytest
 
 from rhoknp import Document, Jumanpp, RegexSenter, Sentence
 
-MOCK_PYTHON = sys._base_executable  # ty: ignore[unresolved-attribute]
+MOCK_PYTHON = sys._base_executable  # ty: ignore[missing-attribute]
 
 is_jumanpp_available = Jumanpp(options=["--juman"]).is_available()
 
