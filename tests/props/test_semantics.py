@@ -36,6 +36,12 @@ def test_false() -> None:
     assert SemanticsDict._item_to_sstring("sem", False) == ""
 
 
+def test_to_sstring_skips_false_values() -> None:
+    assert SemanticsDict({"sem": False}).to_sstring() == ""
+    assert SemanticsDict({"sem": False}, is_nil=True).to_sstring() == "NIL"
+    assert SemanticsDict({"a": "1", "b": False, "c": "2"}).to_sstring() == '"a:1 c:2"'
+
+
 def test_empty_dict() -> None:
     semantics = SemanticsDict({})
     assert semantics.to_sstring() == ""

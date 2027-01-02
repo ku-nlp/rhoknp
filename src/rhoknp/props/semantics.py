@@ -36,9 +36,10 @@ class SemanticsDict(dict[str, str | bool]):
 
     def to_sstring(self) -> str:
         """意味情報文字列に変換．"""
-        if len(self) == 0:
+        items = [s for k, v in self.items() if (s := self._item_to_sstring(k, v))]
+        if not items:
             return "" if not self.is_nil() else self.NIL
-        return f'"{" ".join(self._item_to_sstring(k, v) for k, v in self.items())}"'
+        return f'"{" ".join(items)}"'
 
     @staticmethod
     def _item_to_sstring(key: str, value: str | bool) -> str:
