@@ -12,7 +12,7 @@ from rhoknp import KNP, KWJA, Jumanpp, Sentence
 
 # Windows venv launchers can retain pipe handles after the mock closes them.
 # The mock only needs the standard library, so launch the base interpreter directly.
-MOCK_PYTHON = sys._base_executable  # ty: ignore[unresolved-attribute]
+MOCK_PYTHON = sys._base_executable  # ty: ignore[missing-attribute]
 
 
 @pytest.fixture(params=["knp", "jumanpp", "kwja"])
